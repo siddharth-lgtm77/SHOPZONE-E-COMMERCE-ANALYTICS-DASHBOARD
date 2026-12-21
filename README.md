@@ -1,83 +1,152 @@
-ShopZone | E-Commerce Sales Analytics Dashboard
-Project Overview
-ShopZone is an e-commerce sales analytics portfolio project built using Python, MySQL and Microsoft Power BI. The project focuses on organizing e-commerce data, analyzing sales and order performance, and presenting business insights through an interactive Power BI report.
-This repository contains the Power BI report file: `shopzone_analytics.pbix`.
-Project Objectives
-Analyze e-commerce sales and revenue performance.
-Understand revenue contribution by product category.
-Compare sales across different sales channels.
-Track monthly revenue trends.
-Monitor order status and payment-method patterns.
-Present key business metrics in an interactive dashboard.
-Tools & Technologies
-Python: Data cleaning and preparation
-MySQL: Data storage and SQL-based analysis
-Power BI: Data modeling, DAX measures and dashboard development
-Excel / CSV: Dataset preparation and source files
-Data Model
-The report uses these ShopZone tables:
-Table	Purpose
-`shopzone customers`	Customer information and customer locations
-`shopzone orders`	Order dates, sales channels and order statuses
-`shopzone order_items`	Order line items, quantities and line totals
-`shopzone payments`	Payment information and payment methods
-`shopzone products`	Product details, categories and unit prices
-Dashboard Contents
-The uploaded Power BI file contains one report page, named Page 2, with the following visuals:
-KPI Cards
-Total Revenue
-Total Orders
-Total Customers
-Average Order Value
-Unit Price
-Charts and Analysis
-Revenue by Category: Donut chart showing category contribution to revenue.
-Revenue by Category: Bar chart for comparing category revenue.
-Monthly Revenue - 2025: Column chart showing revenue across months.
-Order by Status: Column chart showing order counts by status.
-Category by Payment Methods: Matrix comparing product categories and payment methods.
-Interactive Filters
-Month
-City
-Payment Method
-The slicers are intended to help users explore the report using different time periods, customer locations and payment methods.
-Key Business Questions
-Which product categories contribute the most to revenue?
-How does revenue change month by month?
-Which sales channels generate revenue?
-What is the distribution of orders across statuses?
-How are payment methods distributed across product categories?
-How do the dashboard KPIs change when filters are applied?
-Important Metrics
-Total Revenue: Sum of order-item line totals.
-Total Orders: Number of orders, based on the report's order measure.
-Total Customers: Customer count shown by the report.
-Average Order Value (AOV): Average revenue per order, calculated using the report's AOV measure.
-Unit Price: Product unit-price metric displayed on the report.
-Use the definitions and DAX measures in the Power BI model when validating or explaining the displayed results.
-Project Workflow
-Collected the ShopZone e-commerce source datasets.
-Cleaned and prepared the data using Python.
-Imported the prepared data into MySQL.
-Used SQL queries to explore sales, orders, customers, products and payments.
-Connected the ShopZone tables to Power BI.
-Built report visuals, KPI cards and slicers.
-Designed the dashboard to support interactive business analysis.
-How to Open the Dashboard
-Download or clone this project.
-Open `shopzone_analytics.pbix` using Microsoft Power BI Desktop.
-If Power BI requests access to the data source, update the connection settings to match your MySQL environment.
-Refresh the data after confirming that the required tables and relationships are available.
-Use the Month, City and Payment Method slicers to explore the report.
-Portfolio Summary
-ShopZone | E-Commerce Sales Analytics Dashboard
-Developed an end-to-end e-commerce analytics project using Python, MySQL and Power BI. Cleaned and prepared customer, order, order-item, payment and product datasets; stored the data in MySQL; and created an interactive Power BI dashboard to analyze revenue by category, monthly revenue trends, sales channels, order statuses and payment methods. Presented key performance indicators including total revenue, total orders, total customers and average order value.
-Notes and Limitations
-The README describes the visuals and fields identified in the supplied Power BI report.
-The PBIX currently contains one report page. Additional pages can be added as the project expands.
-Dashboard values may change when the data is refreshed or filters are applied.
-Ensure the MySQL connection and data model relationships are correct before refreshing or publishing the report.
+# ShopZone – E-Commerce Sales Analytics
+
+An end-to-end e-commerce data analytics portfolio project using **Python, MySQL, and Microsoft Power BI**. ShopZone explores customer, order, product, and payment data to understand sales performance and present business metrics through an interactive dashboard.
+
+## Project Objectives
+
+- Clean and prepare raw e-commerce datasets.
+- Store structured data in a MySQL database.
+- Use SQL to answer business questions about sales and customers.
+- Build an interactive Power BI dashboard.
+- Communicate findings through KPIs, charts, and filters.
+
+## Tools and Technologies
+
+| Tool | How it was used |
+|---|---|
+| Python | Data cleaning and preparation |
+| Pandas and NumPy | Handling missing values, duplicates, and data transformations |
+| MySQL | Storing datasets and querying business data |
+| SQL | Revenue, order, customer, product, and payment analysis |
+| Power BI | Data modelling and interactive dashboard |
+| DAX | KPI and measure calculations |
+
+## GitHub Repository Structure
+
+```text
+ShopZone/
+│
+├── README.md
+│
+├── data/
+│   ├── raw/
+│   │   ├── customers.csv
+│   │   ├── orders_raw.csv
+│   │   ├── order_items_raw.csv
+│   │   ├── payments.csv
+│   │   └── products.csv
+│   │
+│   └── cleaned/
+│       ├── customers_cleaned.csv
+│       ├── orders_cleaned.csv
+│       ├── order_items_cleaned.csv
+│       ├── payments_cleaned.csv
+│       └── products_cleaned.csv
+│
+├── python/
+│   └── data_cleaning.py
+│
+├── sql/
+│   └── shopzone_analysis_queries.sql
+│
+├── powerbi/
+│   └── shopzone_analytics.pbix
+│
+└── screenshots/
+    └── dashboard.png
+```
+
+*Add the matching files to these folders when uploading the project. The tree above is a suggested repository layout; files that are not included in your upload still need to be added by you.*
+
+## Dataset Overview
+
+The project uses five related datasets:
+
+| Dataset / Table | Description |
+|---|---|
+| `customers` | Customer details and location information |
+| `orders` | Order dates, order status, sales channel, and shipping information |
+| `order_items` | Products, quantities, discounts, and line totals for each order |
+| `payments` | Payment amounts, payment methods, and payment status |
+| `products` | Product names, categories, prices, and profit information |
+
+The cleaned dataset contains **250 customers, 1,500 orders, 3,023 order items, 1,500 payment records, and 20 products**.
+
+## Project Workflow
+
+1. **Data collection:** Started with five raw CSV datasets.
+2. **Data cleaning with Python:** Checked missing values, removed duplicate records, standardized inconsistent values, and corrected invalid order-item records.
+3. **Database preparation:** Imported the cleaned datasets into the MySQL database named `shopzone`.
+4. **SQL analysis:** Queried the database to explore revenue, category performance, monthly orders, customer contribution, order statuses, and payment methods.
+5. **Power BI development:** Connected the ShopZone tables, created measures, and designed report visuals.
+6. **Dashboard reporting:** Used KPI cards, charts, and slicers to make the results easier to explore.
+
+## Power BI Dashboard
+
+The supplied Power BI report includes KPI cards and visuals for:
+
+- Total Revenue
+- Total Orders
+- Total Customers
+- Average Order Value (AOV)
+- Revenue by product category
+- Monthly revenue trends
+- Order status distribution
+- Category and payment-method comparison
+
+The report also includes slicers for **Month, City, and Payment Method**.
+
+## Selected Business Results
+
+The project analysis produced the following results:
+
+- Total revenue: **₹21,859,174.30**
+- Total orders: **1,500**
+- Total customers: **250**
+- Total order-item records: **3,023**
+- Total products: **20**
+
+Revenue by category:
+
+| Category | Revenue (INR) |
+|---|---:|
+| Fashion | ₹6,985,612.75 |
+| Beauty | ₹6,108,973.15 |
+| Electronics | ₹4,580,516.25 |
+| Home | ₹4,184,072.15 |
+
+These are results from the project dataset and may differ if the data or report filters are changed.
+
+## How to Open the Power BI Report
+
+1. Install or open **Microsoft Power BI Desktop**.
+2. Open `powerbi/shopzone_analytics.pbix`.
+3. If prompted, update the MySQL connection details to match your local setup.
+4. Confirm that the `shopzone` database and required tables are available.
+5. Refresh the report to load the latest data.
+6. Use the Month, City, and Payment Method slicers to explore the dashboard.
+
+## Key Skills Demonstrated
+
+- Data cleaning and data wrangling
+- Python programming with Pandas and NumPy
+- SQL querying and relational database management
+- Data modelling and DAX measures
+- KPI development and dashboard design
+- Business analysis and data visualization
+
+## Portfolio Summary
+
+ShopZone demonstrates an end-to-end data analytics workflow, from cleaning raw e-commerce data with Python and organizing it in MySQL to analyzing business performance with SQL and presenting results in Power BI. The project highlights practical skills in data preparation, database querying, KPI development, and interactive reporting.
+
+## Notes
+
+- This is a portfolio and learning project.
+- Do not upload passwords, database credentials, or other private connection details to GitHub.
+- If the CSV files contain personal or sensitive information, replace them with anonymized sample data or omit them before making the repository public.
+- Keep the `.pbix` file in the `powerbi/` folder. Large files may require Git Large File Storage (Git LFS).
+
 ---
-Project: ShopZone  
-Project Type: E-Commerce Data Analytics  
-Tools: Python | MySQL | Power BI
+**Project:** ShopZone  
+**Domain:** E-Commerce Analytics  
+**Tools:** Python | MySQL | SQL | Power BI
